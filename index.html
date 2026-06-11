@@ -25,7 +25,9 @@
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
-    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: no-preference) {
+      html { scroll-behavior: smooth; }
+    }
 
     body {
       font-family: 'Inter', sans-serif;
@@ -116,6 +118,7 @@
       font-family: 'Playfair Display', serif;
       font-size: clamp(2.2rem, 4vw, 3.4rem);
       color: var(--white); line-height: 1.15; margin-bottom: 20px;
+      letter-spacing: -0.02em; text-wrap: balance;
     }
     .hero-title em { color: var(--gold); font-style: normal; }
 
@@ -128,7 +131,7 @@
 
     .btn-primary {
       background: var(--gold); color: var(--white);
-      padding: 15px 32px; border-radius: 8px;
+      padding: 15px 32px; border-radius: 6px;
       font-weight: 600; font-size: 0.95rem;
       text-decoration: none; border: none; cursor: pointer;
       transition: background 0.2s, transform 0.15s;
@@ -138,7 +141,7 @@
     .btn-outline {
       background: transparent; color: var(--white);
       border: 1px solid rgba(255,255,255,0.35);
-      padding: 15px 32px; border-radius: 8px;
+      padding: 15px 32px; border-radius: 6px;
       font-weight: 500; font-size: 0.95rem;
       text-decoration: none; cursor: pointer;
       transition: border-color 0.2s, background 0.2s;
@@ -187,6 +190,7 @@
     .section-title {
       font-size: clamp(1.8rem, 3vw, 2.6rem);
       color: var(--navy); line-height: 1.2; margin-bottom: 14px;
+      letter-spacing: -0.02em; text-wrap: balance;
     }
     .section-sub {
       color: var(--text-mid); font-size: 1rem; line-height: 1.7;
@@ -206,17 +210,21 @@
     .servico-card {
       border: 1px solid var(--border);
       border-radius: 14px; overflow: hidden;
-      transition: transform 0.2s, box-shadow 0.2s;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
       cursor: default;
-      opacity: 0; transform: translateY(24px);
     }
-    .servico-card.visible {
-      opacity: 1; transform: translateY(0);
-      transition: opacity 0.5s ease, transform 0.5s ease, box-shadow 0.2s, border-color 0.2s;
+    @media (prefers-reduced-motion: no-preference) {
+      .servico-card.animate-ready {
+        opacity: 0; transform: translateY(24px);
+        transition: opacity 0.5s cubic-bezier(0.25,1,0.5,1), transform 0.5s cubic-bezier(0.25,1,0.5,1), box-shadow 0.2s ease, border-color 0.2s ease;
+      }
+      .servico-card.animate-ready.visible {
+        opacity: 1; transform: translateY(0);
+      }
     }
     .servico-card:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 16px 40px rgba(28, 43, 74, 0.12);
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(28, 43, 74, 0.1);
       border-color: var(--gold);
     }
 
@@ -269,7 +277,7 @@
     .btn-sim {
       width: 100%; padding: 15px;
       background: var(--gold); color: var(--white);
-      border: none; border-radius: 8px;
+      border: none; border-radius: 6px;
       font-weight: 600; font-size: 0.95rem; cursor: pointer;
       transition: background 0.2s;
     }
@@ -307,9 +315,8 @@
     .agend-item-text span { color: var(--text-mid); font-size: 0.82rem; }
 
     .agend-form {
-      background: var(--white); border-radius: 16px;
+      background: var(--white); border-radius: 12px;
       padding: 36px; border: 1px solid var(--border);
-      box-shadow: 0 4px 24px rgba(28,43,74,0.06);
     }
 
     .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
@@ -364,7 +371,7 @@
     .btn-agendar {
       width: 100%; padding: 15px;
       background: var(--navy); color: var(--white);
-      border: none; border-radius: 8px;
+      border: none; border-radius: 6px;
       font-weight: 600; font-size: 0.95rem;
       cursor: pointer; margin-top: 10px;
       transition: background 0.2s;
@@ -393,11 +400,15 @@
     .dep-card {
       background: var(--cream); border-radius: 14px; padding: 28px;
       border: 1px solid var(--border);
-      opacity: 0; transform: translateY(20px);
     }
-    .dep-card.visible {
-      opacity: 1; transform: translateY(0);
-      transition: opacity 0.5s ease, transform 0.5s ease;
+    @media (prefers-reduced-motion: no-preference) {
+      .dep-card.animate-ready {
+        opacity: 0; transform: translateY(20px);
+        transition: opacity 0.5s cubic-bezier(0.25,1,0.5,1), transform 0.5s cubic-bezier(0.25,1,0.5,1);
+      }
+      .dep-card.animate-ready.visible {
+        opacity: 1; transform: translateY(0);
+      }
     }
 
     .dep-stars { color: var(--gold); font-size: 0.9rem; margin-bottom: 14px; }
@@ -405,12 +416,12 @@
     .dep-author { display: flex; align-items: center; gap: 12px; }
     .dep-avatar {
       width: 42px; height: 42px; border-radius: 50%;
-      background: linear-gradient(135deg, var(--gold) 0%, #9B6ED0 100%);
+      background: var(--navy);
       display: flex; align-items: center; justify-content: center;
-      color: var(--white); font-weight: 700; font-size: 0.9rem;
+      color: var(--gold); font-weight: 700; font-size: 0.9rem;
     }
     .dep-name { font-weight: 600; font-size: 0.88rem; color: var(--navy); }
-    .dep-proc { font-size: 0.75rem; color: var(--text-light); }
+    .dep-proc { font-size: 0.75rem; color: var(--text-mid); }
 
     /* ── CONTATO ── */
     #contato {
@@ -467,6 +478,60 @@
     footer p { color: rgba(255,255,255,0.35); font-size: 0.78rem; }
     footer span { color: var(--gold); }
 
+    /* ── FOCUS VISIBLE ── */
+    :focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 3px;
+    }
+    .btn-primary:focus-visible,
+    .btn-outline:focus-visible,
+    .nav-cta:focus-visible,
+    .btn-sim:focus-visible,
+    .btn-agendar:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 3px;
+    }
+
+    /* ── VALIDATION ── */
+    .field-error {
+      display: block; margin-top: 4px;
+      font-size: 0.78rem; color: #AC2B16;
+    }
+    .form-group.has-error input,
+    .form-group.has-error select,
+    .form-group.has-error textarea {
+      border-color: #CC3A21;
+    }
+
+    /* ── MOBILE NAV ── */
+    .nav-toggle {
+      display: none; background: none; border: none;
+      cursor: pointer; padding: 8px; color: var(--white);
+      flex-direction: column; gap: 5px;
+    }
+    .nav-toggle span {
+      display: block; width: 22px; height: 2px;
+      background: currentColor; border-radius: 2px;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+    @media (max-width: 768px) {
+      .nav-toggle { display: flex; }
+      .nav-links {
+        display: none; position: fixed;
+        top: 72px; left: 0; right: 0;
+        background: rgba(17, 27, 48, 0.98);
+        backdrop-filter: blur(12px);
+        flex-direction: column; gap: 0; z-index: 99;
+        padding: 8px 0;
+      }
+      .nav-links.open { display: flex; }
+      .nav-links li { width: 100%; }
+      .nav-links a {
+        display: block; padding: 14px 5%;
+        font-size: 1rem; border-bottom: 1px solid rgba(255,255,255,0.06);
+      }
+    }
+
     /* ── WHATSAPP FLOAT ── */
     .whatsapp-float {
       position: fixed; bottom: 90px; right: 24px; z-index: 200;
@@ -475,7 +540,9 @@
       display: flex; align-items: center; justify-content: center;
       box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
       text-decoration: none; font-size: 1.5rem;
-      animation: pulse-green 2s infinite;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .whatsapp-float { animation: pulse-green 2s infinite; }
     }
     @keyframes pulse-green {
       0%, 100% { box-shadow: 0 4px 20px rgba(37,211,102,0.4); }
@@ -576,7 +643,7 @@
     <span>SS Clínica</span>
     <span>Medicina & Estética Avançada</span>
   </div>
-  <ul class="nav-links">
+  <ul class="nav-links" id="nav-links">
     <li><a href="#servicos">Procedimentos</a></li>
     <li><a href="#simulacao">Simulação</a></li>
     <li><a href="#agendamento">Agendar</a></li>
@@ -584,6 +651,9 @@
     <li><a href="#contato">Contato</a></li>
   </ul>
   <a href="#agendamento" class="nav-cta">Agendar Consulta</a>
+  <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
 </nav>
 
 <!-- HERO -->
@@ -632,7 +702,6 @@
 <section id="servicos">
   <div style="max-width:1200px;margin:0 auto">
     <div class="section-header">
-      <div class="section-label">Procedimentos</div>
       <h2 class="section-title">O que podemos fazer por você</h2>
       <p class="section-sub">Tecnologia de ponta combinada com o olhar clínico especializado da Dra. Susiane Souza para resultados seguros e naturais.</p>
     </div>
@@ -684,7 +753,6 @@
 <!-- SIMULAÇÃO -->
 <section id="simulacao">
   <div style="max-width:1200px;margin:0 auto;text-align:center">
-    <div class="section-label">Inteligência Artificial</div>
     <h2 class="section-title" style="color:#fff">Veja o resultado antes de decidir</h2>
     <p class="section-sub" style="color:rgba(255,255,255,0.65);margin:0 auto 40px">
       Nossa IA analisa seu perfil e mostra uma estimativa do resultado esperado para cada procedimento. Sem compromisso.
@@ -709,7 +777,6 @@
 <section id="agendamento">
   <div style="max-width:1200px;margin:0 auto">
     <div class="section-header">
-      <div class="section-label">Agendamento Online</div>
       <h2 class="section-title">Agende sua consulta em minutos</h2>
       <p class="section-sub">Disponível 24 horas por dia. Sem precisar ligar ou esperar resposta.</p>
     </div>
@@ -800,7 +867,6 @@
 <section id="depoimentos">
   <div style="max-width:1200px;margin:0 auto">
     <div class="section-header">
-      <div class="section-label">Resultados reais</div>
       <h2 class="section-title">O que nossas pacientes dizem</h2>
     </div>
     <div class="dep-grid">
@@ -845,7 +911,6 @@
 <section id="contato">
   <div style="max-width:1200px;margin:0 auto">
     <div class="section-header">
-      <div class="section-label">Fale Conosco</div>
       <h2 class="section-title">Estamos prontos para te atender</h2>
       <p class="section-sub">Com carinho e transparência, como sempre.</p>
     </div>
@@ -900,7 +965,7 @@
 
 <!-- FOOTER -->
 <footer>
-  <p>© 2025 SS Clínica – Medicina & Estética · Dra. Susiane Souza · CRM-PA 8938<br>
+  <p>© 2026 SS Clínica – Medicina & Estética · Dra. Susiane Souza · CRM-PA 8938<br>
   <span>Tv. Barão do Triunfo, 3540 · Ed. Infinity · Marco · Belém-PA</span></p>
 </footer>
 
@@ -935,11 +1000,30 @@
 </div>
 
 <script>
-  // ── Fade-in on scroll ──
+  // ── Mobile nav toggle ──
+  const navToggle = document.getElementById('nav-toggle');
+  const navLinks = document.getElementById('nav-links');
+  navToggle.addEventListener('click', () => {
+    const open = navLinks.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open);
+  });
+  navLinks.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  // ── Fade-in on scroll (respects prefers-reduced-motion) ──
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const animatables = document.querySelectorAll('.servico-card, .dep-card');
+  if (!prefersReduced) {
+    animatables.forEach(el => el.classList.add('animate-ready'));
+  }
   const observer = new IntersectionObserver(entries => {
     entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
   }, { threshold: 0.1 });
-  document.querySelectorAll('.servico-card, .dep-card').forEach(el => observer.observe(el));
+  animatables.forEach(el => observer.observe(el));
 
   // ── Calendário ──
   let calDate = new Date();
@@ -985,13 +1069,31 @@
 
   renderCalendario();
 
+  function setFieldError(id, msg) {
+    const group = document.getElementById(id).closest('.form-group');
+    group.classList.toggle('has-error', !!msg);
+    let errEl = group.querySelector('.field-error');
+    if (!errEl) { errEl = document.createElement('span'); errEl.className = 'field-error'; group.appendChild(errEl); }
+    errEl.textContent = msg || '';
+  }
+
   function enviarAgendamento() {
     const nome = document.getElementById('f-nome').value.trim();
     const tel = document.getElementById('f-tel').value.trim();
-    if (!nome || !tel || !selectedDay) {
-      alert('Por favor, preencha nome, WhatsApp e selecione uma data.');
-      return;
+    let valid = true;
+    setFieldError('f-nome', nome ? '' : 'Informe seu nome completo.');
+    setFieldError('f-tel', tel ? '' : 'Informe seu WhatsApp.');
+    if (!nome) valid = false;
+    if (!tel) valid = false;
+    if (!selectedDay) {
+      const calGroup = document.querySelector('#calendario').closest('.form-group');
+      calGroup.classList.add('has-error');
+      let errEl = calGroup.querySelector('.field-error');
+      if (!errEl) { errEl = document.createElement('span'); errEl.className = 'field-error'; calGroup.appendChild(errEl); }
+      errEl.textContent = 'Selecione uma data.';
+      valid = false;
     }
+    if (!valid) return;
     document.getElementById('form-container').style.display = 'none';
     document.getElementById('form-success').style.display = 'block';
   }
@@ -1008,7 +1110,10 @@
   function gerarSimulacao() {
     const proc = document.getElementById('sim-proc').value;
     const res = document.getElementById('sim-result');
-    if (!proc) { alert('Selecione um procedimento.'); return; }
+    if (!proc) {
+      document.getElementById('sim-proc').focus();
+      return;
+    }
     res.style.display = 'block';
     res.innerHTML = '⏳ Analisando...';
     setTimeout(() => { res.innerHTML = simRespostas[proc]; }, 1200);
