@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SS Clínica – Medicina & Estética | Dra. Susiane Souza | Belém-PA</title>
+  <meta name="description" content="Clínica de Dermatologia e Estética Avançada em Belém-PA. Harmonização Facial, Ultraformer III, Laser CO2 e 30+ procedimentos. Agende sua consulta online." />
+  <meta name="keywords" content="clínica estética Belém, harmonização facial Belém, Ultraformer III Belém, dermatologista Belém, SS Clínica, Dra Susiane Souza" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #1C2B4A;
+      --navy-dark: #111B30;
+      --navy-light: #2D3F65;
+      --gold: #C4956A;
+      --gold-light: #E8C9A8;
+      --cream: #F9F7F4;
+      --white: #FFFFFF;
+      --text: #1A1A2A;
+      --text-mid: #4A4A60;
+      --text-light: #8A8A9A;
+      --border: #E8E4DE;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3 { font-family: 'Playfair Display', serif; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(28, 43, 74, 0.97);
+      backdrop-filter: blur(12px);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5%;
+      height: 72px;
+      border-bottom: 1px solid rgba(196, 149, 106, 0.2);
+    }
+
+    .nav-logo {
+      display: flex; flex-direction: column; line-height: 1.1;
+    }
+    .nav-logo span:first-child {
+      font-family: 'Playfair Display', serif;
+      color: var(--white); font-size: 1.1rem; font-weight: 700;
+    }
+    .nav-logo span:last-child {
+      color: var(--gold); font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex; gap: 2rem; list-style: none;
+    }
+    .nav-links a {
+      color: rgba(255,255,255,0.8); text-decoration: none;
+      font-size: 0.85rem; letter-spacing: 0.04em;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+
+    .nav-cta {
+      background: var(--gold); color: var(--white);
+      border: none; border-radius: 6px;
+      padding: 10px 22px; font-size: 0.85rem; font-weight: 600;
+      cursor: pointer; text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .nav-cta:hover { background: #b0845d; transform: translateY(-1px); }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+    }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      position: relative;
+      display: flex; align-items: center;
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 60%, #3A5080 100%);
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute; inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=1600&q=80');
+      background-size: cover; background-position: center;
+      opacity: 0.18;
+    }
+
+    .hero-content {
+      position: relative; z-index: 1;
+      max-width: 1200px; margin: 0 auto; padding: 120px 5% 80px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(196, 149, 106, 0.15);
+      border: 1px solid rgba(196, 149, 106, 0.4);
+      color: var(--gold-light);
+      font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase;
+      padding: 6px 16px; border-radius: 20px; margin-bottom: 20px;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 4vw, 3.4rem);
+      color: var(--white); line-height: 1.15; margin-bottom: 20px;
+    }
+    .hero-title em { color: var(--gold); font-style: normal; }
+
+    .hero-subtitle {
+      color: rgba(255,255,255,0.72); font-size: 1.05rem;
+      line-height: 1.7; margin-bottom: 36px;
+    }
+
+    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+
+    .btn-primary {
+      background: var(--gold); color: var(--white);
+      padding: 15px 32px; border-radius: 8px;
+      font-weight: 600; font-size: 0.95rem;
+      text-decoration: none; border: none; cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-primary:hover { background: #b0845d; transform: translateY(-2px); }
+
+    .btn-outline {
+      background: transparent; color: var(--white);
+      border: 1px solid rgba(255,255,255,0.35);
+      padding: 15px 32px; border-radius: 8px;
+      font-weight: 500; font-size: 0.95rem;
+      text-decoration: none; cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+    .hero-card {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      backdrop-filter: blur(12px);
+      border-radius: 16px; padding: 32px;
+    }
+
+    .hero-card-img {
+      width: 100%; height: 240px; object-fit: cover;
+      border-radius: 10px; margin-bottom: 20px;
+    }
+
+    .hero-stats {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+    }
+    .stat {
+      text-align: center;
+    }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem; color: var(--gold); font-weight: 700;
+    }
+    .stat-label {
+      font-size: 0.72rem; color: rgba(255,255,255,0.6);
+      letter-spacing: 0.04em; margin-top: 2px;
+    }
+
+    @media (max-width: 900px) {
+      .hero-content { grid-template-columns: 1fr; }
+      .hero-card { display: none; }
+    }
+
+    /* ── SECTIONS COMMON ── */
+    section { padding: 90px 5%; }
+
+    .section-label {
+      font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 10px;
+    }
+    .section-title {
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      color: var(--navy); line-height: 1.2; margin-bottom: 14px;
+    }
+    .section-sub {
+      color: var(--text-mid); font-size: 1rem; line-height: 1.7;
+      max-width: 600px;
+    }
+    .section-header { margin-bottom: 50px; }
+
+    /* ── SERVIÇOS ── */
+    #servicos { background: var(--white); }
+
+    .servicos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+    }
+
+    .servico-card {
+      border: 1px solid var(--border);
+      border-radius: 14px; overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: default;
+      opacity: 0; transform: translateY(24px);
+    }
+    .servico-card.visible {
+      opacity: 1; transform: translateY(0);
+      transition: opacity 0.5s ease, transform 0.5s ease, box-shadow 0.2s, border-color 0.2s;
+    }
+    .servico-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(28, 43, 74, 0.12);
+      border-color: var(--gold);
+    }
+
+    .servico-img {
+      width: 100%; height: 180px; object-fit: cover;
+    }
+
+    .servico-body { padding: 20px; }
+
+    .servico-icon {
+      width: 36px; height: 36px;
+      background: rgba(196, 149, 106, 0.1);
+      border-radius: 8px; display: flex;
+      align-items: center; justify-content: center;
+      font-size: 1.1rem; margin-bottom: 12px;
+    }
+
+    .servico-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem; color: var(--navy);
+      margin-bottom: 6px;
+    }
+    .servico-desc { font-size: 0.83rem; color: var(--text-mid); line-height: 1.6; }
+
+    /* ── SIMULAÇÃO ── */
+    #simulacao {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 100%);
+      text-align: center;
+    }
+    #simulacao .section-title { color: var(--white); }
+    #simulacao .section-sub { color: rgba(255,255,255,0.7); margin: 0 auto 40px; }
+
+    .sim-box {
+      max-width: 560px; margin: 0 auto;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(196, 149, 106, 0.3);
+      border-radius: 16px; padding: 40px;
+    }
+
+    .sim-box p { color: rgba(255,255,255,0.65); font-size: 0.9rem; margin-bottom: 28px; line-height: 1.6; }
+
+    .sim-select {
+      width: 100%; padding: 13px 16px; border-radius: 8px;
+      border: 1px solid rgba(196,149,106,0.4);
+      background: rgba(255,255,255,0.08); color: var(--white);
+      font-size: 0.9rem; margin-bottom: 16px; appearance: none;
+    }
+    .sim-select option { background: var(--navy); }
+
+    .btn-sim {
+      width: 100%; padding: 15px;
+      background: var(--gold); color: var(--white);
+      border: none; border-radius: 8px;
+      font-weight: 600; font-size: 0.95rem; cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-sim:hover { background: #b0845d; }
+
+    .sim-result {
+      display: none; margin-top: 24px;
+      background: rgba(255,255,255,0.08); border-radius: 10px;
+      padding: 20px; color: rgba(255,255,255,0.85); font-size: 0.88rem; line-height: 1.6;
+    }
+
+    /* ── AGENDAMENTO ── */
+    #agendamento { background: var(--cream); }
+
+    .agend-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start;
+    }
+
+    .agend-info h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem; color: var(--navy); margin-bottom: 14px;
+    }
+    .agend-info p { color: var(--text-mid); line-height: 1.7; margin-bottom: 24px; }
+
+    .agend-item {
+      display: flex; align-items: flex-start; gap: 14px; margin-bottom: 18px;
+    }
+    .agend-dot {
+      width: 36px; height: 36px; min-width: 36px;
+      background: rgba(196,149,106,0.12);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+    }
+    .agend-item-text strong { display: block; color: var(--navy); font-size: 0.9rem; margin-bottom: 2px; }
+    .agend-item-text span { color: var(--text-mid); font-size: 0.82rem; }
+
+    .agend-form {
+      background: var(--white); border-radius: 16px;
+      padding: 36px; border: 1px solid var(--border);
+      box-shadow: 0 4px 24px rgba(28,43,74,0.06);
+    }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+    .form-group { margin-bottom: 16px; }
+    .form-group label {
+      display: block; font-size: 0.8rem; font-weight: 600;
+      color: var(--text-mid); letter-spacing: 0.04em;
+      text-transform: uppercase; margin-bottom: 6px;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%; padding: 12px 14px;
+      border: 1px solid var(--border); border-radius: 8px;
+      font-size: 0.9rem; font-family: 'Inter', sans-serif;
+      color: var(--text); background: var(--cream);
+      transition: border-color 0.2s;
+      outline: none;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { border-color: var(--gold); }
+
+    .form-group textarea { resize: vertical; min-height: 80px; }
+
+    .calendario {
+      display: grid; grid-template-columns: repeat(7, 1fr);
+      gap: 4px; margin: 14px 0;
+    }
+    .cal-day {
+      aspect-ratio: 1; border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.78rem; cursor: pointer; border: 1px solid transparent;
+      transition: background 0.15s, color 0.15s;
+    }
+    .cal-day.header { font-weight: 600; font-size: 0.7rem; color: var(--text-mid); cursor: default; }
+    .cal-day.available:hover { background: rgba(196,149,106,0.15); border-color: var(--gold); }
+    .cal-day.selected { background: var(--gold); color: var(--white); }
+    .cal-day.disabled { color: var(--border); cursor: not-allowed; }
+
+    .cal-nav {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 10px;
+    }
+    .cal-nav button {
+      background: none; border: 1px solid var(--border); border-radius: 6px;
+      padding: 4px 10px; cursor: pointer; color: var(--text-mid); font-size: 0.9rem;
+    }
+    .cal-nav span { font-weight: 600; font-size: 0.9rem; color: var(--navy); }
+
+    .btn-agendar {
+      width: 100%; padding: 15px;
+      background: var(--navy); color: var(--white);
+      border: none; border-radius: 8px;
+      font-weight: 600; font-size: 0.95rem;
+      cursor: pointer; margin-top: 10px;
+      transition: background 0.2s;
+    }
+    .btn-agendar:hover { background: var(--navy-light); }
+
+    .form-success {
+      display: none; text-align: center; padding: 20px;
+    }
+    .form-success .check { font-size: 2.5rem; margin-bottom: 12px; }
+    .form-success p { color: var(--navy); font-weight: 600; }
+    .form-success span { color: var(--text-mid); font-size: 0.85rem; }
+
+    @media (max-width: 768px) {
+      .agend-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+
+    /* ── DEPOIMENTOS ── */
+    #depoimentos { background: var(--white); }
+
+    .dep-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px;
+    }
+
+    .dep-card {
+      background: var(--cream); border-radius: 14px; padding: 28px;
+      border: 1px solid var(--border);
+      opacity: 0; transform: translateY(20px);
+    }
+    .dep-card.visible {
+      opacity: 1; transform: translateY(0);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .dep-stars { color: var(--gold); font-size: 0.9rem; margin-bottom: 14px; }
+    .dep-text { color: var(--text-mid); font-size: 0.9rem; line-height: 1.7; margin-bottom: 20px; font-style: italic; }
+    .dep-author { display: flex; align-items: center; gap: 12px; }
+    .dep-avatar {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold) 0%, #9B6ED0 100%);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--white); font-weight: 700; font-size: 0.9rem;
+    }
+    .dep-name { font-weight: 600; font-size: 0.88rem; color: var(--navy); }
+    .dep-proc { font-size: 0.75rem; color: var(--text-light); }
+
+    /* ── CONTATO ── */
+    #contato {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 100%);
+    }
+    #contato .section-title { color: var(--white); }
+    #contato .section-sub { color: rgba(255,255,255,0.65); }
+
+    .contato-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start;
+    }
+
+    .contato-item {
+      display: flex; align-items: flex-start; gap: 16px; margin-bottom: 28px;
+    }
+    .contato-icon {
+      width: 44px; height: 44px; min-width: 44px;
+      background: rgba(196,149,106,0.15); border-radius: 10px;
+      display: flex; align-items: center; justify-content: center; font-size: 1.1rem;
+    }
+    .contato-item-text strong { display: block; color: var(--white); font-size: 0.9rem; margin-bottom: 3px; }
+    .contato-item-text span { color: rgba(255,255,255,0.6); font-size: 0.85rem; }
+    .contato-item-text a { color: rgba(255,255,255,0.6); text-decoration: none; }
+    .contato-item-text a:hover { color: var(--gold); }
+
+    .contato-map {
+      border-radius: 14px; overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.1);
+      height: 280px; background: rgba(255,255,255,0.05);
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,0.4); font-size: 0.9rem; text-align: center;
+    }
+
+    .social-links { display: flex; gap: 12px; margin-top: 32px; flex-wrap: wrap; }
+    .social-btn {
+      display: flex; align-items: center; gap: 8px;
+      padding: 10px 18px; border-radius: 8px; text-decoration: none;
+      font-size: 0.85rem; font-weight: 500; transition: transform 0.15s;
+    }
+    .social-btn:hover { transform: translateY(-2px); }
+    .social-btn.whatsapp { background: #25D366; color: var(--white); }
+    .social-btn.instagram { background: linear-gradient(135deg, #E1306C, #833AB4); color: var(--white); }
+
+    @media (max-width: 768px) {
+      .contato-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--navy-dark);
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding: 28px 5%; text-align: center;
+    }
+    footer p { color: rgba(255,255,255,0.35); font-size: 0.78rem; }
+    footer span { color: var(--gold); }
+
+    /* ── WHATSAPP FLOAT ── */
+    .whatsapp-float {
+      position: fixed; bottom: 90px; right: 24px; z-index: 200;
+      width: 54px; height: 54px; border-radius: 50%;
+      background: #25D366;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+      text-decoration: none; font-size: 1.5rem;
+      animation: pulse-green 2s infinite;
+    }
+    @keyframes pulse-green {
+      0%, 100% { box-shadow: 0 4px 20px rgba(37,211,102,0.4); }
+      50% { box-shadow: 0 4px 32px rgba(37,211,102,0.7); }
+    }
+
+    /* ── CHATBOT ── */
+    .chat-float {
+      position: fixed; bottom: 24px; right: 24px; z-index: 200;
+    }
+    .chat-btn {
+      width: 54px; height: 54px; border-radius: 50%;
+      background: var(--navy); border: 2px solid var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem; cursor: pointer; box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+      transition: transform 0.2s;
+    }
+    .chat-btn:hover { transform: scale(1.08); }
+
+    .chat-window {
+      position: absolute; bottom: 70px; right: 0;
+      width: 320px; background: var(--white);
+      border-radius: 16px; box-shadow: 0 12px 40px rgba(28,43,74,0.2);
+      overflow: hidden; display: none;
+      flex-direction: column;
+      border: 1px solid var(--border);
+    }
+    .chat-window.open { display: flex; }
+
+    .chat-header {
+      background: var(--navy); padding: 16px 18px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .chat-avatar {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: var(--gold); display: flex; align-items: center;
+      justify-content: center; font-size: 1rem;
+    }
+    .chat-header-info strong { display: block; color: var(--white); font-size: 0.88rem; }
+    .chat-header-info span { color: var(--gold); font-size: 0.72rem; }
+
+    .chat-messages {
+      padding: 16px; height: 220px; overflow-y: auto;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+
+    .msg {
+      max-width: 80%; padding: 10px 14px; border-radius: 12px;
+      font-size: 0.83rem; line-height: 1.5;
+    }
+    .msg.bot {
+      background: var(--cream); color: var(--text);
+      border-bottom-left-radius: 4px; align-self: flex-start;
+    }
+    .msg.user {
+      background: var(--navy); color: var(--white);
+      border-bottom-right-radius: 4px; align-self: flex-end;
+    }
+
+    .chat-options {
+      padding: 0 16px 8px; display: flex; flex-wrap: wrap; gap: 6px;
+    }
+    .chat-opt {
+      padding: 6px 12px; border-radius: 20px;
+      border: 1px solid var(--gold); background: none;
+      color: var(--navy); font-size: 0.75rem; cursor: pointer;
+      transition: background 0.15s;
+    }
+    .chat-opt:hover { background: rgba(196,149,106,0.15); }
+
+    .chat-input-row {
+      display: flex; gap: 8px; padding: 12px 16px;
+      border-top: 1px solid var(--border);
+    }
+    .chat-input {
+      flex: 1; padding: 9px 12px; border-radius: 20px;
+      border: 1px solid var(--border); font-size: 0.82rem;
+      outline: none; font-family: 'Inter', sans-serif;
+    }
+    .chat-input:focus { border-color: var(--gold); }
+    .chat-send {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: var(--gold); border: none; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.9rem; color: var(--white);
+    }
+
+    @media (max-width: 480px) {
+      .chat-window { width: calc(100vw - 48px); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <span>SS Clínica</span>
+    <span>Medicina & Estética Avançada</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#servicos">Procedimentos</a></li>
+    <li><a href="#simulacao">Simulação</a></li>
+    <li><a href="#agendamento">Agendar</a></li>
+    <li><a href="#depoimentos">Resultados</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+  <a href="#agendamento" class="nav-cta">Agendar Consulta</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-text">
+      <div class="hero-badge">Dra. Susiane Souza · CRM 8938 · Dermatologista</div>
+      <h1 class="hero-title">
+        Resultados que <em>transformam</em>,<br>cuidado que acolhe
+      </h1>
+      <p class="hero-subtitle">
+        Medicina estética avançada com mais de 30 procedimentos personalizados.
+        Agende sua avaliação online e comece sua transformação ainda essa semana.
+      </p>
+      <div class="hero-btns">
+        <a href="#agendamento" class="btn-primary">Agendar Consulta</a>
+        <a href="#servicos" class="btn-outline">Ver Procedimentos</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <img
+        class="hero-card-img"
+        src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=600&q=80"
+        alt="Ambiente clínico SS Clínica"
+      />
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="stat-num">30+</div>
+          <div class="stat-label">Procedimentos</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">14+</div>
+          <div class="stat-label">Anos de atuação</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">5k+</div>
+          <div class="stat-label">Seguidores</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVIÇOS -->
+<section id="servicos">
+  <div style="max-width:1200px;margin:0 auto">
+    <div class="section-header">
+      <div class="section-label">Procedimentos</div>
+      <h2 class="section-title">O que podemos fazer por você</h2>
+      <p class="section-sub">Tecnologia de ponta combinada com o olhar clínico especializado da Dra. Susiane Souza para resultados seguros e naturais.</p>
+    </div>
+    <div class="servicos-grid">
+      <div class="servico-card">
+        <img class="servico-img" src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?w=500&q=80" alt="Harmonização Facial" />
+        <div class="servico-body">
+          <div class="servico-icon">✨</div>
+          <div class="servico-name">Harmonização Facial</div>
+          <div class="servico-desc">Preenchimento e botox com resultado natural, realçando sua beleza sem exageros. Protocolo personalizado para cada rosto.</div>
+        </div>
+      </div>
+      <div class="servico-card">
+        <img class="servico-img" src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=500&q=80" alt="Ultraformer III" />
+        <div class="servico-body">
+          <div class="servico-icon">🔬</div>
+          <div class="servico-name">Ultraformer III</div>
+          <div class="servico-desc">Lifting sem cirurgia com ultrassom focalizado. Combate flacidez facial e corporal com resultados progressivos de longa duração.</div>
+        </div>
+      </div>
+      <div class="servico-card">
+        <img class="servico-img" src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=500&q=80" alt="Laser CO2 Fracionado" />
+        <div class="servico-body">
+          <div class="servico-icon">⚡</div>
+          <div class="servico-name">Laser CO2 Fracionado</div>
+          <div class="servico-desc">Renovação intensa da pele com tratamento de manchas, cicatrizes de acne, poros e rugas. Alta eficácia com segurança dermatológica.</div>
+        </div>
+      </div>
+      <div class="servico-card">
+        <img class="servico-img" src="https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?w=500&q=80" alt="Bioestimuladores" />
+        <div class="servico-body">
+          <div class="servico-icon">💉</div>
+          <div class="servico-name">Bioestimuladores</div>
+          <div class="servico-desc">Sculptra e Radiesse para estimular a produção natural de colágeno. Rejuvenescimento progressivo com efeito natural de dentro para fora.</div>
+        </div>
+      </div>
+      <div class="servico-card">
+        <img class="servico-img" src="https://images.unsplash.com/photo-1541515238-d6e2b74f23f2?w=500&q=80" alt="Rinomodelação" />
+        <div class="servico-body">
+          <div class="servico-icon">👃</div>
+          <div class="servico-name">Rinomodelação</div>
+          <div class="servico-desc">Correção estética do nariz sem cirurgia, com preenchimento de ácido hialurônico. Resultado imediato e reversível.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SIMULAÇÃO -->
+<section id="simulacao">
+  <div style="max-width:1200px;margin:0 auto;text-align:center">
+    <div class="section-label">Inteligência Artificial</div>
+    <h2 class="section-title" style="color:#fff">Veja o resultado antes de decidir</h2>
+    <p class="section-sub" style="color:rgba(255,255,255,0.65);margin:0 auto 40px">
+      Nossa IA analisa seu perfil e mostra uma estimativa do resultado esperado para cada procedimento. Sem compromisso.
+    </p>
+    <div class="sim-box">
+      <p>Selecione o procedimento de interesse e nossa IA gerará uma simulação personalizada baseada em casos reais tratados na clínica.</p>
+      <select class="sim-select" id="sim-proc">
+        <option value="">— Selecione um procedimento —</option>
+        <option value="harmonizacao">Harmonização Facial</option>
+        <option value="ultraformer">Ultraformer III (lifting)</option>
+        <option value="laser">Laser CO2 Fracionado</option>
+        <option value="bioestimulador">Bioestimuladores de Colágeno</option>
+        <option value="rinomodelacao">Rinomodelação</option>
+      </select>
+      <button class="btn-sim" onclick="gerarSimulacao()">✨ Gerar Simulação de Resultado</button>
+      <div class="sim-result" id="sim-result"></div>
+    </div>
+  </div>
+</section>
+
+<!-- AGENDAMENTO -->
+<section id="agendamento">
+  <div style="max-width:1200px;margin:0 auto">
+    <div class="section-header">
+      <div class="section-label">Agendamento Online</div>
+      <h2 class="section-title">Agende sua consulta em minutos</h2>
+      <p class="section-sub">Disponível 24 horas por dia. Sem precisar ligar ou esperar resposta.</p>
+    </div>
+    <div class="agend-grid">
+      <div class="agend-info">
+        <h3>Por que agendar online?</h3>
+        <p>Garanta seu horário com a Dra. Susiane Souza de onde você estiver, a qualquer hora do dia.</p>
+        <div class="agend-item">
+          <div class="agend-dot">📅</div>
+          <div class="agend-item-text">
+            <strong>Horário confirmado na hora</strong>
+            <span>Sem esperar retorno de mensagem</span>
+          </div>
+        </div>
+        <div class="agend-item">
+          <div class="agend-dot">🔔</div>
+          <div class="agend-item-text">
+            <strong>Lembrete automático por WhatsApp</strong>
+            <span>1 dia antes da sua consulta</span>
+          </div>
+        </div>
+        <div class="agend-item">
+          <div class="agend-dot">🏥</div>
+          <div class="agend-item-text">
+            <strong>Localização</strong>
+            <span>Tv. Barão do Triunfo, 3540 — Ed. Infinity, Sala 15 — Marco, Belém-PA</span>
+          </div>
+        </div>
+        <div class="agend-item">
+          <div class="agend-dot">⏰</div>
+          <div class="agend-item-text">
+            <strong>Horário de funcionamento</strong>
+            <span>Seg–Sex: 8h às 18h · Sáb: 8h às 13h</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="agend-form">
+        <div id="form-container">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Nome completo</label>
+              <input type="text" placeholder="Seu nome" id="f-nome" />
+            </div>
+            <div class="form-group">
+              <label>WhatsApp</label>
+              <input type="tel" placeholder="(91) 9 0000-0000" id="f-tel" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Procedimento de interesse</label>
+            <select id="f-proc">
+              <option value="">Selecione...</option>
+              <option>Harmonização Facial</option>
+              <option>Ultraformer III</option>
+              <option>Laser CO2 Fracionado</option>
+              <option>Bioestimuladores</option>
+              <option>Rinomodelação</option>
+              <option>Avaliação geral</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Escolha uma data</label>
+            <div class="cal-nav">
+              <button onclick="mudaMes(-1)">‹</button>
+              <span id="cal-mes"></span>
+              <button onclick="mudaMes(1)">›</button>
+            </div>
+            <div class="calendario" id="calendario"></div>
+          </div>
+          <div class="form-group">
+            <label>Observações (opcional)</label>
+            <textarea placeholder="Alguma informação que a clínica deva saber?" id="f-obs"></textarea>
+          </div>
+          <button class="btn-agendar" onclick="enviarAgendamento()">Confirmar Agendamento</button>
+        </div>
+        <div class="form-success" id="form-success">
+          <div class="check">✅</div>
+          <p>Agendamento recebido!</p>
+          <span>Entraremos em contato pelo WhatsApp em até 1 hora para confirmar seu horário.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section id="depoimentos">
+  <div style="max-width:1200px;margin:0 auto">
+    <div class="section-header">
+      <div class="section-label">Resultados reais</div>
+      <h2 class="section-title">O que nossas pacientes dizem</h2>
+    </div>
+    <div class="dep-grid">
+      <div class="dep-card">
+        <div class="dep-stars">★★★★★</div>
+        <p class="dep-text">"Fiz harmonização facial com a Dra. Susiane e o resultado ficou incrível — natural, proporcional e sem exageros. Me sinto muito mais confiante. A atenção da equipe durante todo o processo foi diferenciada."</p>
+        <div class="dep-author">
+          <div class="dep-avatar">AM</div>
+          <div>
+            <div class="dep-name">Ana Moraes</div>
+            <div class="dep-proc">Harmonização Facial</div>
+          </div>
+        </div>
+      </div>
+      <div class="dep-card">
+        <div class="dep-stars">★★★★★</div>
+        <p class="dep-text">"O Ultraformer III mudou minha autoestima. Flacidez que me incomodava há anos foi tratada sem cirurgia. Resultado progressivo e muito natural. A Dra. Susiane explica tudo com muita clareza e segurança."</p>
+        <div class="dep-author">
+          <div class="dep-avatar">FC</div>
+          <div>
+            <div class="dep-name">Fernanda Costa</div>
+            <div class="dep-proc">Ultraformer III</div>
+          </div>
+        </div>
+      </div>
+      <div class="dep-card">
+        <div class="dep-stars">★★★★★</div>
+        <p class="dep-text">"Tratei manchas no rosto com Laser CO2 e foi a melhor decisão que tomei. A clínica é muito bem equipada, a Dra. Susiane é extremamente técnica e atenciosa. Recomendo de olhos fechados!"</p>
+        <div class="dep-author">
+          <div class="dep-avatar">RB</div>
+          <div>
+            <div class="dep-name">Raquel Bezerra</div>
+            <div class="dep-proc">Laser CO2 Fracionado</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato">
+  <div style="max-width:1200px;margin:0 auto">
+    <div class="section-header">
+      <div class="section-label">Fale Conosco</div>
+      <h2 class="section-title">Estamos prontos para te atender</h2>
+      <p class="section-sub">Com carinho e transparência, como sempre.</p>
+    </div>
+    <div class="contato-grid">
+      <div>
+        <div class="contato-item">
+          <div class="contato-icon">📍</div>
+          <div class="contato-item-text">
+            <strong>Endereço</strong>
+            <span>Tv. Barão do Triunfo, 3540 — Ed. Infinity, Sala 15<br>Marco, Belém — PA</span>
+          </div>
+        </div>
+        <div class="contato-item">
+          <div class="contato-icon">📞</div>
+          <div class="contato-item-text">
+            <strong>WhatsApp / Telefone</strong>
+            <a href="https://wa.me/5591999244443">(91) 9 9924-4443</a>
+          </div>
+        </div>
+        <div class="contato-item">
+          <div class="contato-icon">✉️</div>
+          <div class="contato-item-text">
+            <strong>E-mail</strong>
+            <a href="mailto:ssclinicabr@gmail.com">ssclinicabr@gmail.com</a>
+          </div>
+        </div>
+        <div class="contato-item">
+          <div class="contato-icon">⏰</div>
+          <div class="contato-item-text">
+            <strong>Horário</strong>
+            <span>Seg–Sex: 8h–18h · Sáb: 8h–13h</span>
+          </div>
+        </div>
+        <div class="social-links">
+          <a href="https://wa.me/5591999244443" class="social-btn whatsapp" target="_blank">
+            💬 WhatsApp
+          </a>
+          <a href="https://instagram.com/ssclinicadermatologia" class="social-btn instagram" target="_blank">
+            📷 @ssclinicadermatologia
+          </a>
+        </div>
+      </div>
+      <div class="contato-map">
+        <div>
+          <div style="font-size:2rem;margin-bottom:10px">📍</div>
+          <div>Ed. Infinity Corporate Center<br>Marco, Belém-PA</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 SS Clínica – Medicina & Estética · Dra. Susiane Souza · CRM-PA 8938<br>
+  <span>Tv. Barão do Triunfo, 3540 · Ed. Infinity · Marco · Belém-PA</span></p>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/5591999244443" class="whatsapp-float" target="_blank" title="WhatsApp">💬</a>
+
+<!-- CHATBOT -->
+<div class="chat-float">
+  <div class="chat-window" id="chat-window">
+    <div class="chat-header">
+      <div class="chat-avatar">🤖</div>
+      <div class="chat-header-info">
+        <strong>Assistente SS Clínica</strong>
+        <span>● Online agora</span>
+      </div>
+    </div>
+    <div class="chat-messages" id="chat-msgs">
+      <div class="msg bot">Olá! Sou o assistente virtual da SS Clínica 👋<br>Como posso te ajudar hoje?</div>
+    </div>
+    <div class="chat-options" id="chat-opts">
+      <button class="chat-opt" onclick="chatOpt('Quero agendar uma consulta')">📅 Agendar</button>
+      <button class="chat-opt" onclick="chatOpt('Quais procedimentos vocês fazem?')">💆 Procedimentos</button>
+      <button class="chat-opt" onclick="chatOpt('Qual o valor?')">💰 Valores</button>
+      <button class="chat-opt" onclick="chatOpt('Como funciona o Ultraformer?')">🔬 Ultraformer</button>
+    </div>
+    <div class="chat-input-row">
+      <input class="chat-input" id="chat-input" placeholder="Digite sua dúvida..." onkeydown="if(event.key==='Enter') enviarChat()" />
+      <button class="chat-send" onclick="enviarChat()">➤</button>
+    </div>
+  </div>
+  <button class="chat-btn" onclick="toggleChat()" title="Atendimento IA">🤖</button>
+</div>
+
+<script>
+  // ── Fade-in on scroll ──
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.servico-card, .dep-card').forEach(el => observer.observe(el));
+
+  // ── Calendário ──
+  let calDate = new Date();
+  const meses = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+  let selectedDay = null;
+
+  function renderCalendario() {
+    const d = new Date(calDate.getFullYear(), calDate.getMonth(), 1);
+    document.getElementById('cal-mes').textContent = `${meses[d.getMonth()]} ${d.getFullYear()}`;
+    const cal = document.getElementById('calendario');
+    cal.innerHTML = '';
+    ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'].forEach(h => {
+      const el = document.createElement('div');
+      el.className = 'cal-day header'; el.textContent = h; cal.appendChild(el);
+    });
+    const start = d.getDay();
+    for (let i = 0; i < start; i++) { const e = document.createElement('div'); e.className='cal-day'; cal.appendChild(e); }
+    const days = new Date(d.getFullYear(), d.getMonth()+1, 0).getDate();
+    const today = new Date();
+    for (let i = 1; i <= days; i++) {
+      const el = document.createElement('div');
+      const thisDate = new Date(d.getFullYear(), d.getMonth(), i);
+      const past = thisDate < new Date(today.getFullYear(), today.getMonth(), today.getDate());
+      const sun = thisDate.getDay() === 0;
+      el.className = 'cal-day ' + (past || sun ? 'disabled' : 'available');
+      el.textContent = i;
+      if (!past && !sun) {
+        el.onclick = () => {
+          document.querySelectorAll('.cal-day.selected').forEach(x => x.classList.remove('selected'));
+          el.classList.add('selected');
+          selectedDay = `${i} de ${meses[d.getMonth()]}`;
+        };
+      }
+      if (selectedDay === `${i} de ${meses[d.getMonth()]}`) el.classList.add('selected');
+      cal.appendChild(el);
+    }
+  }
+
+  function mudaMes(dir) {
+    calDate = new Date(calDate.getFullYear(), calDate.getMonth() + dir, 1);
+    renderCalendario();
+  }
+
+  renderCalendario();
+
+  function enviarAgendamento() {
+    const nome = document.getElementById('f-nome').value.trim();
+    const tel = document.getElementById('f-tel').value.trim();
+    if (!nome || !tel || !selectedDay) {
+      alert('Por favor, preencha nome, WhatsApp e selecione uma data.');
+      return;
+    }
+    document.getElementById('form-container').style.display = 'none';
+    document.getElementById('form-success').style.display = 'block';
+  }
+
+  // ── Simulação ──
+  const simRespostas = {
+    harmonizacao: '✨ Com base nos casos de Harmonização Facial tratados na SS Clínica, você pode esperar um resultado natural com definição de contorno facial, preenchimento de sulcos e suavização de rugas de expressão. Resultado visível em 7–14 dias.',
+    ultraformer: '🔬 O Ultraformer III promove um lifting progressivo sem cirurgia. Em 3 a 6 meses após a sessão, há redução de flacidez e reposicionamento do contorno facial. Resultado dura de 12 a 18 meses.',
+    laser: '⚡ O Laser CO2 Fracionado trata manchas, cicatrizes e poros dilatados em 1 a 3 sessões. A pele fica mais lisa, uniforme e com aparência rejuvenescida. Resultado progressivo em 30–90 dias.',
+    bioestimulador: '💉 Os Bioestimuladores de Colágeno promovem um rejuvenescimento gradual e natural. Em 3 a 6 meses, há aumento de firmeza, redução de rugas e melhora da qualidade geral da pele.',
+    rinomodelacao: '👃 A Rinomodelação corrige imperfeições no nariz (dorso, ponta, laterais) sem cirurgia. Resultado imediato, com durabilidade de 12 a 18 meses. Reversível a qualquer momento.'
+  };
+
+  function gerarSimulacao() {
+    const proc = document.getElementById('sim-proc').value;
+    const res = document.getElementById('sim-result');
+    if (!proc) { alert('Selecione um procedimento.'); return; }
+    res.style.display = 'block';
+    res.innerHTML = '⏳ Analisando...';
+    setTimeout(() => { res.innerHTML = simRespostas[proc]; }, 1200);
+  }
+
+  // ── Chatbot ──
+  const chatRespostas = {
+    'agendar': '📅 Ótimo! Você pode agendar diretamente aqui no site ou pelo WhatsApp (91) 9 9924-4443. Quer que eu te leve ao formulário?',
+    'procedimentos': '💆 Temos mais de 30 procedimentos! Os mais procurados são: Harmonização Facial, Ultraformer III, Laser CO2, Bioestimuladores e Rinomodelação. Gostaria de saber mais sobre algum?',
+    'valor': '💰 Os valores variam conforme o procedimento e o protocolo indicado pela Dra. Susiane. Agende uma avaliação gratuita e receba um orçamento personalizado!',
+    'ultraformer': '🔬 O Ultraformer III é um lifting sem cirurgia que usa ultrassom focalizado para combater flacidez facial e corporal. Resultado progressivo em 3–6 meses. Quer agendar uma avaliação?',
+  };
+
+  function toggleChat() {
+    document.getElementById('chat-window').classList.toggle('open');
+  }
+
+  function addMsg(text, type) {
+    const msgs = document.getElementById('chat-msgs');
+    const el = document.createElement('div');
+    el.className = `msg ${type}`; el.innerHTML = text; msgs.appendChild(el);
+    msgs.scrollTop = msgs.scrollHeight;
+  }
+
+  function chatOpt(text) {
+    document.getElementById('chat-opts').style.display = 'none';
+    addMsg(text, 'user');
+    setTimeout(() => {
+      const key = text.toLowerCase().includes('agendar') ? 'agendar'
+        : text.toLowerCase().includes('procedimento') ? 'procedimentos'
+        : text.toLowerCase().includes('valor') ? 'valor'
+        : 'ultraformer';
+      addMsg(chatRespostas[key], 'bot');
+    }, 700);
+  }
+
+  function enviarChat() {
+    const input = document.getElementById('chat-input');
+    const text = input.value.trim();
+    if (!text) return;
+    addMsg(text, 'user');
+    input.value = '';
+    document.getElementById('chat-opts').style.display = 'none';
+    setTimeout(() => {
+      const t = text.toLowerCase();
+      const resp = t.includes('agenda') || t.includes('marcar') ? chatRespostas.agendar
+        : t.includes('ultraformer') ? chatRespostas.ultraformer
+        : t.includes('valor') || t.includes('preço') || t.includes('quanto') ? chatRespostas.valor
+        : t.includes('procedimento') || t.includes('tratamento') ? chatRespostas.procedimentos
+        : 'Obrigada pelo contato! Para uma resposta personalizada, fale com nossa equipe pelo WhatsApp: <a href="https://wa.me/5591999244443" style="color:var(--gold)">(91) 9 9924-4443</a> 💬';
+      addMsg(resp, 'bot');
+    }, 700);
+  }
+</script>
+</body>
+</html>
